@@ -1,0 +1,13 @@
+services:
+  call-chan:
+    image: ghcr.io/rtainjapan/call-chan:latest
+    container_name: call-chan
+    environment:
+      - DISCORD_USERNAME=
+      - DISCORD_WEBHOOK=
+      - DISCORD_MENTION=
+      - PORT=3000
+    restart: always
+    # 外向けのポート:中のポート
+    ports:
+      - 13000:3000

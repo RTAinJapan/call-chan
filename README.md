@@ -1,42 +1,40 @@
-# Overview
+# call-chan
 
-Discord webhook で対象のメンション宛に通知を飛ばすだけのWebアプリです
+Discord webhook で対象のメンション宛に通知を飛ばすだけのWebアプリです。
 
-This application is made with remix.
+## 使い方
 
-## Development
+1. ブラウザでアプリの URL (`compose.yaml` の設定なら `http://<ホスト>:13000`) を開く
+2. 「呼び出し [Enter]」ボタンを押すか Enter キーを押すと、Discord に `<メンション> 呼ばれているよ！` が通知される
+3. 通知後 180 秒間は再度呼び出しできない (ボタンに残り秒数が表示される)
 
-Run the dev server:
+## 起動方法
 
-```sh
-npm run dev
+Docker イメージを `ghcr.io/rtainjapan/call-chan` で配布している (`linux/amd64` / `linux/arm64`)。
+
+`compose.yaml` の環境変数を設定して起動する。
+
+```bash
+docker compose up -d
 ```
 
-## Deployment
+### イメージのタグ
 
-First, build your app for production:
+| タグ                  | 内容                                                          |
+| --------------------- | ------------------------------------------------------------- |
+| `latest`              | 最新の正式版                                                  |
+| `1` / `1.2` / `1.2.3` | 指定したバージョン (0.x のときはメジャーのみのタグは付かない) |
+| `1.2.3-rc.1` など     | プレリリース                                                  |
 
-```sh
-npm run build
-```
+## 環境変数
 
-Then run the app in production mode:
+| 名前               | 説明                                           |
+| ------------------ | ---------------------------------------------- |
+| `DISCORD_WEBHOOK`  | 通知先の Discord webhook URL (必須)            |
+| `DISCORD_MENTION`  | 通知に含めるメンション (例: `<@ユーザーのID>`) |
+| `DISCORD_USERNAME` | webhook の送信者名を上書きする場合に指定       |
+| `PORT`             | 待ち受けポート (デフォルト: `3000`)            |
 
-```sh
-npm start
-```
+## 開発
 
-Now you'll need to pick a host to deploy it to.
-
-### DIY
-
-If you're familiar with deploying Node applications, the built-in Remix app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-- `build/server`
-- `build/client`
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever css framework you prefer. See the [Vite docs on css](https://vitejs.dev/guide/features.html#css) for more information.
+開発に必要な情報は [docs/development.md](docs/development.md) を参照。
