@@ -2,8 +2,6 @@
 
 Discord webhook で対象のメンション宛に通知を飛ばすだけのWebアプリです。
 
-[React Router](https://reactrouter.com/) (フレームワークモード) + [Tailwind CSS](https://tailwindcss.com/) で作られています。
-
 ## 環境変数
 
 | 名前               | 説明                                           |
