@@ -1,26 +1,22 @@
-FROM node:18 as base
+FROM node:26-slim AS base
+WORKDIR /usr/src/app
 
-FROM base as build
+# 本番用の依存パッケージ
+FROM base AS production-dependencies
+COPY package*.json ./
+RUN npm ci --omit=dev
 
-COPY ./app /remix/app
-COPY ./package.json /remix/package.json
-COPY ./package-lock.json /remix/package-lock.json
-COPY ./postcss.config.js /remix/postcss.config.js
-COPY ./tailwind.config.ts /remix/tailwind.config.ts
-COPY ./tsconfig.json /remix/tsconfig.json
-COPY ./vite.config.ts /remix/vite.config.ts
+# ビルド
+FROM base AS build
+COPY package*.json ./
+RUN npm ci
+COPY . .
+RUN npm run build
 
-WORKDIR /remix
-
-RUN npm ci && npm run build
-
-FROM base as app
-
-COPY --from=build /remix/build /app/build
-COPY --from=build /remix/node_modules /app/node_modules
-COPY --from=build /remix/package.json /app/package.json
-COPY ./public /app/public
-
-WORKDIR /app
-
-CMD [ "npm", "start" ]
+# Run app
+FROM base AS app
+ENV NODE_ENV=production
+COPY package*.json ./
+COPY --from=production-dependencies /usr/src/app/node_modules ./node_modules
+COPY --from=build /usr/src/app/build ./build
+CMD [ "npm", "run", "start" ]

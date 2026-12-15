@@ -1,15 +1,13 @@
-import { type MetaFunction } from "@remix-run/node";
-import { useFetcher } from "@remix-run/react";
-import { useState } from "react";
-import { ClientOnly } from "remix-utils/client-only";
-import { callAdmins } from "~/.server/discord";
-import { CallButton } from "~/components/call-button.client";
+import { useState } from 'react';
+import { useFetcher } from 'react-router';
+import { callAdmins } from '~/.server/discord';
+import { CallButton } from '~/components/call-button.client';
+import { ClientOnly } from '~/components/client-only';
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "New Remix App" },
-    { name: "description", content: "Welcome to Remix!" },
-  ];
+import type { Route } from './+types/_index';
+
+export const meta: Route.MetaFunction = () => {
+  return [{ title: 'New Remix App' }, { name: 'description', content: 'Welcome to Remix!' }];
 };
 
 export default function Index() {
@@ -20,9 +18,7 @@ export default function Index() {
     <div className="flex h-screen items-center justify-center text-7xl">
       <div className="flex flex-col items-center gap-16">
         <header className="flex flex-col items-center gap-9">
-          <h1 className="leading font-bold">
-            ご用件のある方は下のボタンでお呼び出しください
-          </h1>
+          <h1 className="leading font-bold">ご用件のある方は下のボタンでお呼び出しください</h1>
         </header>
         <nav className="flex flex-col items-center justify-center gap-4">
           <ClientOnly>
@@ -31,7 +27,7 @@ export default function Index() {
                 last={lastPushed}
                 onCall={() => {
                   setLastPushed(new Date());
-                  fetcher.submit("call", { method: "post" });
+                  void fetcher.submit('call', { method: 'post' });
                 }}
               />
             )}
@@ -43,6 +39,7 @@ export default function Index() {
 }
 
 export async function action() {
-  callAdmins();
+  // 呼び出し結果を待たずにレスポンスを返す
+  void callAdmins();
   return null;
 }

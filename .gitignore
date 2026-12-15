@@ -1,5 +1,28 @@
-node_modules
+# Logs
+logs
+*.log
+*.log.*
+npm-debug.log*
 
-/.cache
-/build
+# Dependency directories
+node_modules/
+
+# Optional npm cache directory
+.npm
+
+# Output of 'npm pack'
+*.tgz
+
+# dotenv environment variables file
 .env
+
+# Build output
+build/
+.cache/
+
+# React Router の型生成
+.react-router/
+
+# 本番用の compose ファイル
+compose_prod.yaml
+docker-compose_prod.yml
