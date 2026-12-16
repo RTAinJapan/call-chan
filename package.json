@@ -42,5 +42,5 @@
     "docker:start": "docker compose up -d",
     "docker:bash": "docker exec -i -t call-chan bash"
   },
-  "license": "MIT"
+  "license": "Apache-2.0"
 }
